@@ -268,3 +268,31 @@ class TuitionFinderTests(APITestCase):
         self.assertIn(
             post_id, [post["id"] for post in pending_posts]
         )
+    # NEW TEST 3: Verify admin dashboard statistics
+    def test_admin_dashboard_statistics_are_correct(self):
+        # Create one pending tuition post
+        self.create_post()
+
+        # Login as admin
+        self.login("boss")
+
+        # Get dashboard statistics
+        res = self.client.get("/api/admin/dashboard/")
+
+        self.assertEqual(res.status_code, 200)
+
+        # Verify user statistics
+        self.assertEqual(res.data["total_users"], 2)
+        self.assertEqual(res.data["guardians"], 1)
+        self.assertEqual(res.data["tutors"], 1)
+
+        # Verify tutor verification statistics
+        self.assertEqual(res.data["pending_tutors"], 1)
+
+        # Verify post statistics
+        self.assertEqual(res.data["total_posts"], 1)
+        self.assertEqual(res.data["pending_posts"], 1)
+
+        # Verify match and review statistics
+        self.assertEqual(res.data["successful_matches"], 0)
+        self.assertEqual(res.data["total_reviews"], 0)
