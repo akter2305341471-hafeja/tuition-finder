@@ -1,0 +1,312 @@
+
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block breadcrumbs %}{% endblock %}
+
+{% block content %}
+<div class="tf-dashboard">
+
+    <aside class="tf-sidebar">
+        <div class="tf-brand">
+            <div class="tf-brand-icon">🎓</div>
+            <div>
+                <strong>Tuition Finder</strong>
+                <small>Admin Panel</small>
+            </div>
+        </div>
+
+        <nav class="tf-menu">
+
+            <span class="tf-menu-heading">MAIN MENU</span>
+            <a class="active" href="{% url 'tuition_admin:index' %}">▦ &nbsp; Dashboard</a>
+
+            <span class="tf-menu-heading">USER MANAGEMENT</span>
+            <a href="{% url 'tuition_admin:accounts_user_changelist' %}">♟ &nbsp; Manage Users</a>
+            <a href="{% url 'tuition_admin:accounts_user_changelist' %}?is_active__exact=0">⊗ &nbsp; Blocked Users</a>
+
+            <span class="tf-menu-heading">TUTOR MANAGEMENT</span>
+            <a href="{% url 'tuition_admin:accounts_tutorprofile_changelist' %}?verification__exact=PENDING">◷ &nbsp; Pending Tutors</a>
+            <a href="{% url 'tuition_admin:accounts_tutorprofile_changelist' %}?verification__exact=APPROVED">✓ &nbsp; Verified Tutors</a>
+            <a href="{% url 'tuition_admin:accounts_tutorprofile_changelist' %}?verification__exact=REJECTED">✕ &nbsp; Rejected Tutors</a>
+
+            <span class="tf-menu-heading">TUITION MANAGEMENT</span>
+            <a href="{% url 'tuition_admin:tuitions_tuitionpost_changelist' %}?approval__exact=PENDING">◷ &nbsp; Pending Posts</a>
+            <a href="{% url 'tuition_admin:tuitions_tuitionpost_changelist' %}?approval__exact=APPROVED">✓ &nbsp; Approved Posts</a>
+            <a href="{% url 'tuition_admin:tuitions_tuitionpost_changelist' %}?approval__exact=REMOVED">▤ &nbsp; Removed Posts</a>
+
+            <span class="tf-menu-heading">APPLICATION MANAGEMENT</span>
+            <a href="{% url 'tuition_admin:tuitions_application_changelist' %}?status__exact=PENDING">◷ &nbsp; Pending Applications</a>
+            <a href="{% url 'tuition_admin:tuitions_application_changelist' %}?status__exact=ACCEPTED">✓ &nbsp; Approved Applications</a>
+            <a href="{% url 'tuition_admin:tuitions_application_changelist' %}?status__exact=REJECTED">✕ &nbsp; Rejected Applications</a>
+
+            <span class="tf-menu-heading">REVIEWS</span>
+            <a href="{% url 'tuition_admin:reviews_review_changelist' %}">☆ &nbsp; Manage Reviews</a>
+
+            <span class="tf-menu-heading">PROFILE & SETTINGS</span>
+            <a href="{% url 'tuition_admin:password_change' %}">⚙ &nbsp; Change Password</a>
+            <a href="{% url 'tuition_admin:logout' %}">↪ &nbsp; Logout</a>
+
+        </nav>
+    </aside>
+
+    <main class="tf-main">
+
+        <div class="tf-topbar">
+            <div>
+                <span class="tf-topbar-label">ADMINISTRATION</span>
+                <strong>Dashboard</strong>
+            </div>
+
+            <div class="tf-admin-user">
+                <span class="tf-avatar">{{ request.user.username|first|upper }}</span>
+                <span>{{ request.user.username }}</span>
+            </div>
+        </div>
+
+        <section class="tf-welcome">
+            <div>
+                <span class="tf-welcome-tag">TUITION FINDER CONTROL CENTER</span>
+                <h1>Admin Dashboard</h1>
+                <p>
+                    Welcome back,
+                    {{ request.user.first_name|default:request.user.username }}!
+                    Here's what's happening with Tuition Finder.
+                </p>
+            </div>
+
+            <div class="tf-welcome-icon">🎓</div>
+        </section>
+
+        <section class="tf-stats">
+
+            <a class="tf-stat stat-blue"
+               href="{% url 'tuition_admin:accounts_user_changelist' %}">
+                <span class="tf-stat-icon">♟</span>
+                <span class="tf-stat-number">{{ total_users }}</span>
+                <span class="tf-stat-label">Total Users</span>
+            </a>
+
+            <a class="tf-stat stat-green"
+               href="{% url 'tuition_admin:accounts_tutorprofile_changelist' %}?verification__exact=APPROVED">
+                <span class="tf-stat-icon">✓</span>
+                <span class="tf-stat-number">{{ approved_tutors }}</span>
+                <span class="tf-stat-label">Approved Tutors</span>
+            </a>
+
+            <a class="tf-stat stat-orange"
+               href="{% url 'tuition_admin:tuitions_application_changelist' %}?status__exact=PENDING">
+                <span class="tf-stat-icon">▤</span>
+                <span class="tf-stat-number">{{ pending_applications }}</span>
+                <span class="tf-stat-label">Pending Applications</span>
+            </a>
+
+            <a class="tf-stat stat-purple"
+               href="{% url 'tuition_admin:tuitions_tuitionpost_changelist' %}">
+                <span class="tf-stat-icon">▣</span>
+                <span class="tf-stat-number">{{ total_posts }}</span>
+                <span class="tf-stat-label">Total Tuition Posts</span>
+            </a>
+
+        </section>
+
+        <section class="tf-section">
+
+            <div class="tf-section-heading">
+                <div>
+                    <h2>Pending Tutor Applications</h2>
+                    <p>Review tutor profiles and approve eligible tutors.</p>
+                </div>
+
+                <a class="tf-filter-link"
+                   href="{% url 'tuition_admin:accounts_tutorprofile_changelist' %}?verification__exact=PENDING">
+                    View All →
+                </a>
+            </div>
+
+            <div class="tf-table-wrap">
+                <table class="tf-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Tutor Name</th>
+                            <th>Phone</th>
+                            <th>Education</th>
+                            <th>Subjects</th>
+                            <th>Applied On</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for tutor in pending_tutors_list %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+
+                            <td>
+                                <strong>
+                                    {{ tutor.user.first_name|default:tutor.user.username }}
+                                </strong>
+                                <small>{{ tutor.user.email }}</small>
+                            </td>
+
+                            <td>{{ tutor.user.phone|default:"—" }}</td>
+                            <td>{{ tutor.education|default:"—" }}</td>
+                            <td>{{ tutor.subjects|default:"—" }}</td>
+                            <td>{{ tutor.user.date_joined|date:"M d, Y" }}</td>
+
+                            <td>
+                                <span class="tf-status pending">● Pending</span>
+                            </td>
+
+                            <td>
+                                <a class="tf-action-btn"
+                                   href="{% url 'tuition_admin:accounts_tutorprofile_change' tutor.id %}">
+                                    View / Review
+                                </a>
+                            </td>
+                        </tr>
+
+                        {% empty %}
+                        <tr>
+                            <td colspan="8" class="tf-empty">
+                                No pending tutor profiles right now.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tf-table-footer">
+                Showing up to 5 pending tutor profiles
+
+                <a href="{% url 'tuition_admin:accounts_tutorprofile_changelist' %}">
+                    Manage Tutors →
+                </a>
+            </div>
+
+        </section>
+
+        <section class="tf-section">
+
+            <div class="tf-section-heading">
+                <div>
+                    <h2>Pending Applications</h2>
+                    <p>Latest applications submitted by tutors.</p>
+                </div>
+
+                <a class="tf-filter-link"
+                   href="{% url 'tuition_admin:tuitions_application_changelist' %}?status__exact=PENDING">
+                    View All →
+                </a>
+            </div>
+
+            <div class="tf-table-wrap">
+                <table class="tf-table">
+                    <thead>
+                        <tr>
+                            <th>Tutor</th>
+                            <th>Tuition Post</th>
+                            <th>Applied On</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for application in recent_applications %}
+                        <tr>
+                            <td>
+                                {{ application.tutor.first_name|default:application.tutor.username }}
+                            </td>
+
+                            <td>{{ application.post.title }}</td>
+
+                            <td>
+                                {{ application.created_at|date:"M d, Y h:i A" }}
+                            </td>
+
+                            <td>
+                                <span class="tf-status pending">● Pending</span>
+                            </td>
+
+                            <td>
+                                <a class="tf-action-btn"
+                                   href="{% url 'tuition_admin:tuitions_application_change' application.id %}">
+                                    Review
+                                </a>
+                            </td>
+                        </tr>
+
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" class="tf-empty">
+                                No pending applications.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <section class="tf-section">
+
+            <div class="tf-section-heading">
+                <div>
+                    <h2>Management Overview</h2>
+                    <p>Quick access to all important administration areas.</p>
+                </div>
+            </div>
+
+            <div class="tf-quick-grid">
+
+                <a href="{% url 'tuition_admin:accounts_user_changelist' %}">
+                    <span>♟</span>
+                    <strong>Manage Users</strong>
+                    <small>View, block or unblock users</small>
+                </a>
+
+                <a href="{% url 'tuition_admin:accounts_tutorprofile_changelist' %}">
+                    <span>✓</span>
+                    <strong>Manage Tutors</strong>
+                    <small>Approve or reject tutor profiles</small>
+                </a>
+
+                <a href="{% url 'tuition_admin:tuitions_tuitionpost_changelist' %}">
+                    <span>▣</span>
+                    <strong>Manage Tuition Posts</strong>
+                    <small>Approve or remove tuition posts</small>
+                </a>
+
+                <a href="{% url 'tuition_admin:tuitions_application_changelist' %}">
+                    <span>▤</span>
+                    <strong>Manage Applications</strong>
+                    <small>Review application records</small>
+                </a>
+
+                <a href="{% url 'tuition_admin:reviews_review_changelist' %}">
+                    <span>★</span>
+                    <strong>Manage Reviews</strong>
+                    <small>Moderate user reviews</small>
+                </a>
+
+                <a href="{% url 'tuition_admin:accounts_guardianprofile_changelist' %}">
+                    <span>♙</span>
+                    <strong>Guardian Profiles</strong>
+                    <small>View guardian information</small>
+                </a>
+
+            </div>
+        </section>
+
+        <footer class="tf-footer">
+            Tuition Finder Admin Panel · Administration Dashboard
+        </footer>
+
+    </main>
+</div>
+{% endblock %}
