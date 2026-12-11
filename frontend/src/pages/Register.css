@@ -1,0 +1,345 @@
+
+/* =====================================
+   TUITION FINDER - REGISTER PAGE
+===================================== */
+
+.register-page {
+  position: relative;
+  min-height: calc(100vh - 60px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 65px 30px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 8% 12%, #d5e5ff 0, transparent 24%),
+    radial-gradient(circle at 95% 80%, #e9ddff 0, transparent 25%),
+    radial-gradient(circle at 45% 95%, #ffe8d7 0, transparent 23%),
+    #f5f4ff;
+}
+
+.register-background {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.register-decoration {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(2px);
+}
+
+.register-decoration-one {
+  width: 300px;
+  height: 300px;
+  top: -140px;
+  left: -70px;
+  background: linear-gradient(135deg, #b8d4ff, #d9caff);
+  opacity: .65;
+}
+
+.register-decoration-two {
+  width: 360px;
+  height: 360px;
+  right: -130px;
+  bottom: -170px;
+  background: linear-gradient(135deg, #e0caff, #ffd8e7);
+  opacity: .65;
+}
+
+.register-container {
+  position: relative;
+  z-index: 2;
+  width: min(1150px, 100%);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 65px;
+}
+
+/* LEFT INFORMATION */
+
+.register-info {
+  padding: 30px 0;
+}
+
+.register-tag {
+  display: inline-block;
+  padding: 11px 18px;
+  border: 1px solid #d6e5ff;
+  border-radius: 30px;
+  color: #315cb1;
+  background: linear-gradient(120deg, #e0ecff, #f0eaff);
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 2px;
+  box-shadow: 0 5px 15px rgba(66, 105, 181, .08);
+}
+
+.register-info h1 {
+  max-width: 530px;
+  margin: 28px 0 20px;
+  color: #192b56;
+  font-size: clamp(40px, 5vw, 58px);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -2px;
+}
+
+.register-info p {
+  max-width: 490px;
+  margin-bottom: 28px;
+  color: #697991;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+/* COLORFUL FEATURE LIST */
+
+.register-feature {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 19px 0;
+  color: #334563;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.register-feature span {
+  display: grid;
+  flex-shrink: 0;
+  width: 31px;
+  height: 31px;
+  place-items: center;
+  border-radius: 50%;
+  color: #ffffff;
+  background: linear-gradient(135deg, #4389ed, #6557df);
+  box-shadow: 0 5px 12px rgba(73, 105, 215, .2);
+  font-size: 17px;
+  font-weight: 900;
+}
+
+/* FORM CARD */
+
+.register-card {
+  width: 100%;
+  padding: 38px 36px;
+  border: 1px solid rgba(255, 255, 255, .9);
+  border-radius: 25px;
+  background: rgba(255, 255, 255, .94);
+  box-shadow:
+    0 25px 65px rgba(63, 77, 139, .12),
+    0 5px 18px rgba(63, 77, 139, .05);
+  backdrop-filter: blur(15px);
+}
+
+.register-heading {
+  margin-bottom: 25px;
+}
+
+.register-heading > span {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: #6258d9;
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+.register-heading h2 {
+  margin: 0 0 9px;
+  color: #1b2e57;
+  font-size: 29px;
+  font-weight: 850;
+  letter-spacing: -.7px;
+}
+
+.register-heading p {
+  margin: 0;
+  color: #8290a4;
+  font-size: 13px;
+}
+
+/* FORM FIELDS */
+
+.register-field {
+  min-width: 0;
+  margin-bottom: 19px;
+}
+
+.register-field label {
+  display: block;
+  margin-bottom: 9px;
+  color: #344563;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.register-field input,
+.register-field select {
+  width: 100%;
+  min-height: 49px;
+  padding: 0 15px;
+  border: 1px solid #dfe5f0;
+  border-radius: 11px;
+  outline: none;
+  color: #263956;
+  background: #f8faff;
+  font-size: 13px;
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.register-field input::placeholder {
+  color: #9aa6b7;
+}
+
+.register-field input:hover,
+.register-field select:hover {
+  border-color: #b8c9ed;
+}
+
+.register-field input:focus,
+.register-field select:focus {
+  border-color: #6378e8;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(99, 120, 232, .12);
+}
+
+.register-field small {
+  display: block;
+  margin-top: 8px;
+  color: #8794a8;
+  font-size: 11px;
+}
+
+/* TWO COLUMN FIELDS */
+
+.register-two-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+/* SUBMIT BUTTON */
+
+.register-submit {
+  width: 100%;
+  min-height: 53px;
+  margin-top: 5px;
+  border: none;
+  border-radius: 11px;
+  color: #ffffff;
+  background: linear-gradient(110deg, #2868e9, #6250e6, #8050d7);
+  box-shadow: 0 9px 20px rgba(83, 86, 220, .23);
+  font-size: 14px;
+  font-weight: 850;
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease;
+}
+
+.register-submit:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 13px 25px rgba(83, 86, 220, .32);
+}
+
+.register-submit:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.register-submit:disabled {
+  cursor: not-allowed;
+  opacity: .65;
+}
+
+/* LOGIN LINK */
+
+.register-login {
+  margin-top: 24px;
+  color: #8792a4;
+  font-size: 12px;
+  text-align: center;
+}
+
+.register-login a {
+  color: #584fd0;
+  font-weight: 850;
+  text-decoration: none;
+}
+
+.register-login a:hover {
+  color: #315cb1;
+  text-decoration: underline;
+}
+
+/* ALERT MESSAGE */
+
+.register-card .alert {
+  border: none;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .register-container {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+    gap: 25px;
+  }
+
+  .register-info {
+    padding: 10px 0;
+  }
+
+  .register-info h1 {
+    max-width: 100%;
+    font-size: 43px;
+  }
+
+  .register-info p {
+    font-size: 14px;
+  }
+
+  .register-feature {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 550px) {
+  .register-page {
+    padding: 35px 15px;
+  }
+
+  .register-info h1 {
+    font-size: 37px;
+  }
+
+  .register-card {
+    padding: 28px 21px;
+    border-radius: 19px;
+  }
+
+  .register-heading h2 {
+    font-size: 25px;
+  }
+
+  .register-two-fields {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .register-decoration-one {
+    width: 200px;
+    height: 200px;
+  }
+
+  .register-decoration-two {
+    width: 240px;
+    height: 240px;
+  }
+}
